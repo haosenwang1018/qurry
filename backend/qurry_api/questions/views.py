@@ -107,14 +107,14 @@ class AbstractView(AuthenticatedView):
             obj.vote_up_users.get(id=self.user.id)
             obj.vote_up_users.remove(self.user)
             obj.score_up(reverse=True)
-        except:
+        except Exception:
             pass
 
         try:
             obj.vote_down_users.get(id=self.user.id)
             obj.vote_down_users.remove(self.user)
             obj.score_down(reverse=True)
-        except:
+        except Exception:
             pass
 
         if action == '1':
@@ -147,7 +147,7 @@ class QuestionView(AbstractView):
             if tag_id_list != '':
                 filter_tags = Tag.objects.filter(id__in=list(
                     int(id) for id in tag_id_list.split(',')))
-        except:
+        except Exception:
             return JsonResponse({'errors': ['get arguments are invalid. be sure that limit and offset are integers and tagIds are seperated with a ´,´']}, status=400)
 
         questions = Question.objects.all().tag_filter(filter_tags).search(search_words)
@@ -226,7 +226,7 @@ class AnswerView(AbstractView):
         if 'qid' in kwargs:
             try:
                 self.question = Question.objects.get(id=kwargs['qid'])
-            except:
+            except Exception:
                 pass
         return super().setup(request, *args, **kwargs)
 
@@ -289,12 +289,12 @@ class CommentView(AbstractView):
         if 'qid' in kwargs:
             try:
                 self.reference = Question.objects.get(id=kwargs['qid'])
-            except:
+            except Exception:
                 pass
         if 'aid' in kwargs:
             try:
                 self.reference = Answer.objects.get(id=kwargs['aid'])
-            except:
+            except Exception:
                 pass
         return super().setup(request, *args, **kwargs)
 
